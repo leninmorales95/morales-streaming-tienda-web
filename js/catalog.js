@@ -5,7 +5,7 @@ let cards = document.querySelectorAll(".card");
 const categoryChips = document.querySelectorAll(".category-chip");
 const noResultsMsg = document.getElementById("noResultsMsg");
 
-let currentCategory = "top";
+let currentCategory = "all";
 
 function searchEditDistance(source, target) {
   const a = String(source || "");

@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const clearSearchBtnMobile = document.getElementById('clearSearchBtn');
 
   if (!topBar || !mobileSearchBtn || !searchInputMobile) return;
+  const compactSearch = window.matchMedia('(max-width: 650px), (orientation: landscape) and (max-height: 600px) and (max-width: 1000px)');
 
   mobileSearchBtn.addEventListener('click', () => {
     topBar.classList.add('search-open');
@@ -68,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (clearSearchBtnMobile) {
     clearSearchBtnMobile.addEventListener('click', (e) => {
-      if (window.innerWidth > 650) return;
+      if (!compactSearch.matches) return;
       e.preventDefault();
       e.stopPropagation();
 
@@ -83,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchInputMobile.blur();
     });
     document.addEventListener('click', (e) => {
-  if (window.innerWidth > 650) return;
+  if (!compactSearch.matches) return;
 
   const searchBox = document.getElementById('searchBox');
   const buscadorAbierto = topBar.classList.contains('search-open');
@@ -104,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   searchInputMobile.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && window.innerWidth <= 650) {
+    if (e.key === 'Escape' && compactSearch.matches) {
       searchInputMobile.value = '';
       searchInputMobile.dispatchEvent(new Event('input', { bubbles: true }));
       topBar.classList.remove('search-open');
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 650) topBar.classList.remove('search-open');
+    if (!compactSearch.matches) topBar.classList.remove('search-open');
   });
 });
 // ======================================================

@@ -606,6 +606,7 @@ html.light-mode .combo-premium-card h3 { color: #172d43 !important; }
 /* Logos/nombres visuales de las plataformas con más presencia, igual en ambos temas. */
 #cardsContainer .product-card-v3 .product-visual-v3 { height: 158px !important; }
 #cardsContainer .product-card-v3 .product-image-stage-v3 img { transform: scale(1.045); transform-origin: center; }
+
 .combo-premium-card h3 + p { font-size: .82rem !important; font-weight: 500 !important; line-height: 1.35 !important; color: #9caed0 !important; letter-spacing: 0 !important; }
 .combo-premium-card:not(:has(.combo-platforms)) h3 { display: block; }
 .combo-premium-card:has(.combo-platforms) h3 { display: none !important; }
@@ -699,7 +700,7 @@ html.light-mode .review-modern-card .review-service-badge { color: #168469 !impo
 html.light-mode .review-modern-card .review-footer span { color: #526b7d !important; }
 
 /* Buscador de escritorio siempre extendido. */
-@media (min-width: 651px) {
+@media (min-width: 651px) and ((min-width: 1001px) or (height > 600px) or (orientation: portrait)) {
   .top-bar-container .search-box,
   .top-bar-container .search-box:focus-within {
     width: 230px !important;
@@ -793,6 +794,30 @@ html:not(.light-mode) #cardsContainer .product-card-v3 .product-visual-v3 {
   .mobile-search-btn { margin-left: auto !important; }
   .top-bar-container { min-height: 62px !important; }
   .catalog-bg-layer { top: 62px !important; }
+  .top-bar .mobile-brand-name { display: block !important; font-size: .85rem; }
+  .top-bar .mobile-more-btn {
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    font-size: 18px;
+  }
+}
+
+/* theme.css se carga después de los estilos V3 de escritorio. */
+@media (min-width: 651px) and (max-width: 1100px) {
+  #cardsContainer.container,
+  body.search-active #cardsContainer.container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  #cardsContainer .product-card-v3 .product-image-stage-v3 img {
+    object-position: center !important;
+    transform: none;
+  }
 }
 
 /* El modo oscuro usa grafito, también en la barra inferior móvil. */
