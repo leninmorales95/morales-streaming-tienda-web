@@ -9,7 +9,7 @@
 }
 
 /* BLOQUE MÓVIL */
-@media (max-width: 650px) {
+@media (max-width: 650px), (orientation: landscape) and (max-height: 600px) and (max-width: 1000px) {
   body {
     padding-bottom: calc(74px + env(safe-area-inset-bottom)) !important;
   }
@@ -2329,11 +2329,12 @@ footer a { color: #74e7ff; text-decoration: none; font-weight: 700; }
 
 
 @media (max-width: 650px) {
-  .container .brand-logo-card img {
+  #cardsContainer .card .brand-logo-card img {
     width: 112% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: center !important;
-    transform: translateY(-60px) !important;
+    object-position: center center !important;
+    transform: translateY(-52px) !important;
   }
 }
+
