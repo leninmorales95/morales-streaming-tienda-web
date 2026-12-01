@@ -217,46 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(catalogBg);
   }
 
-  const loader = document.getElementById("loader");
-  const hero = document.querySelector(".hero-modern");
-  const loaderBox = loader?.querySelector(".promo-loader-box");
-  if (loader && hero && loaderBox) {
-    const heroPreview = hero.cloneNode(true);
-    heroPreview.classList.add("loader-hero-preview");
-    const heroTag = heroPreview.querySelector(".promo-loader-tag");
-    const heroTitle = heroPreview.querySelector("h1");
-    const heroSubtitle = heroPreview.querySelector(".hero-sub");
-    const heroCopy = document.createElement("div");
-    heroCopy.className = "loader-hero-copy";
-    if (heroTag) heroCopy.appendChild(heroTag);
-    if (heroTitle) {
-      heroTitle.innerHTML = 'MORALES <span class="gradient-text" data-text="STREAMING">STREAMING</span>';
-      heroCopy.appendChild(heroTitle);
-    }
-    if (heroSubtitle) {
-      heroSubtitle.textContent = "Tus plataformas favoritas, con activación rápida y soporte garantizado.";
-      heroCopy.appendChild(heroSubtitle);
-    }
-    heroPreview.appendChild(heroCopy);
-    const exploreButton = document.createElement("a");
-    exploreButton.className = "loader-explore-cta";
-    exploreButton.href = "#planes";
-    exploreButton.innerHTML = 'Explorar página <i class="fa-solid fa-arrow-down"></i>';
-    exploreButton.addEventListener("click", event => {
-      event.preventDefault();
-      loader.classList.add("hide");
-      document.documentElement.classList.remove("welcome-pending");
-      window.scrollTo({ top: 0, behavior: "auto" });
-    });
-    heroPreview.appendChild(exploreButton);
-    loaderBox.replaceWith(heroPreview);
-    // Sólo mostramos el loader cuando la bienvenida final ya reemplazó
-    // la plantilla promocional inicial; así evitamos el destello fugaz.
-    loader.classList.add("is-ready");
-  }
-
-  // La bienvenida permanece visible hasta que el usuario pulsa “Explorar página”.
-
   cargarCatalogoDesdeSheets()
     .then(() => {
       generarComboItems();

@@ -105,19 +105,7 @@ function procesarDatosDeLaWeb(data) {
       `;
     });
 
-    // 🚀 Tarjeta del "+" al final del catálogo (una sola vez)
-    const moreCardHtml = `
-      <article class="card more-platforms-card" onclick="verTodasLasPlataformas()" data-category="top">
-        <div class="card-inner" style="justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle at center, rgba(0,212,255,0.15), rgba(18,22,45,0.98));">
-          <div style="width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, #6a11cb, #2575fc, #00d4ff); display: grid; place-items: center; margin-bottom: 14px; box-shadow: 0 0 20px rgba(0,212,255,0.4);">
-            <i class="fa-solid fa-plus" style="font-size: 1.8rem; color: #ffffff;"></i>
-          </div>
-          <h3 class="plan-title" style="font-size: 1.1rem !important; margin-bottom: 4px;">Ver más plataformas</h3>
-          <p class="plan-duration" style="color: var(--text-gray) !important;">Explora todo el catálogo</p>
-        </div>
-      </article>
-    `;
-    container.innerHTML = productCards.join("") + moreCardHtml;
+    container.innerHTML = productCards.join("");
 
     cards = document.querySelectorAll(".card");
     prepararTarjetasInteractivas();
